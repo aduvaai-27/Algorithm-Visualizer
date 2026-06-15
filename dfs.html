@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DFS Graph Visualizer</title>
+  <link rel="stylesheet" href="dfs.css">
+</head>
+<body>
+
+  <h2>DFS Graph Visualizer</h2>
+  <p class="subtitle">Depth First Search</p>
+
+
+  <div class="controls">
+      <div class="section-label">Add Edge</div>
+    <input type="text" id="nodeA" placeholder="Node A" />
+    <span class="sep">↔</span>
+    <input type="text" id="nodeB" placeholder="Node B" />
+    <button onclick="addEdge()">Add Edge</button>
+  </div>
+
+
+  <div class="section-label">Run DFS</div>
+  <div class="controls">
+    <input type="text" id="startNode" placeholder="Start Node" />
+    <button onclick="startDFS()">Run DFS</button>
+  </div>
+
+  <div class="msg" id="msg"></div>
+
+  <div class="stack-label" id="stackLabel"></div>
+  <div class="stack-wrap" id="stackContainer"></div>
+
+  <div class="traversal" id="traversal"></div>
+
+  <canvas id="graphCanvas"></canvas>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot dot-default"></span> Not visited</div>
+    <div class="legend-item"><span class="legend-dot dot-instack"></span> In stack</div>
+    <div class="legend-item"><span class="legend-dot dot-active"></span> Popped (visiting)</div>
+    <div class="legend-item"><span class="legend-dot dot-visited"></span> Visited (done)</div>
+  </div>
+
+  <script src="dfs.js"></script>
+</body>
+</html>

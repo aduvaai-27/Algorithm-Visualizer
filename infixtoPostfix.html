@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Infix to Postfix Visualizer</title>
+  <link rel="stylesheet" href="infix.css">
+</head>
+<body>
+
+  <h2>Infix to Postfix Visualizer</h2>
+
+  <!-- INPUT -->
+  <div class="controls">
+    <input type="text" id="exprInput"/>
+  </div>
+
+  <div class="controls">
+    <button onclick="startConversion()">Convert to Postfix</button>
+    <button onclick="startEvaluation()">Evaluate Postfix</button>
+  </div>
+
+  <!-- STATUS -->
+  <div class="msg" id="msg"></div>
+
+  <!-- two info lines shown during evaluation -->
+  <div class="phase" id="phasePostfix"></div>
+  <div class="phase" id="ans"></div>
+
+  <!-- MAIN DISPLAY: Stack | Output -->
+  <div class="display-area">
+
+    <!-- STACK -->
+    <div class="panel">
+      <div class="panel-title">Stack</div>
+      <div class="stack" id="stackDisplay">
+        <div class="empty-msg"></div>
+      </div>
+    </div>
+
+    <!-- OUTPUT / POSTFIX -->
+    <div class="panel">
+      <div class="panel-title" id="outputTitle">Output (Postfix)</div>
+      <div class="output" id="outputDisplay">
+        <div class="empty-msg"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="infix.js"></script>
+</body>
+</html>

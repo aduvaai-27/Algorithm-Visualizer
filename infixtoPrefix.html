@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Infix to Prefix Visualizer</title>
+  <link rel="stylesheet" href="prefix.css">
+</head>
+<body>
+
+  <h2>Infix to Prefix Visualizer</h2>
+
+  <div class="controls">
+    <input type="text" id="exprInput"/>
+  </div>
+
+  <div class="controls">
+    <button onclick="startPrefixConversion()">Convert to Prefix</button>
+    <button onclick="startPrefixEvaluation()">Evaluate Prefix</button>
+  </div>
+
+  <div class="msg" id="msg"></div>
+  <div class="phase" id="phasePostfix"></div>
+  <div class="phase" id="ans"></div>
+
+  <!-- Space 1: reverse + swap + prefix steps -->
+  <div class="token-row" id="space1"></div>
+
+  <!-- Stack | Output -->
+  <div class="display-area">
+
+    <div class="panel">
+      <div class="panel-title">Stack</div>
+      <div class="stack" id="stackDisplay">
+        <div class="empty-msg"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title" id="outputTitle">Output (Postfix)</div>
+      <div class="output" id="outputDisplay">
+        <div class="empty-msg"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="prefix.js"></script>
+</body>
+</html>

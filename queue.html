@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Queue Visualizer</title>
+<link rel="stylesheet" href="queue.css">
+<script src="queue.js"></script>
+</head>
+<body>
+
+<h2>Queue Operations Visualizer</h2>
+
+<!-- Value input -->
+<div class="controls">
+  <input type="text" id="valInput"  />
+</div>
+
+<!-- Operations -->
+<div class="controls">
+  <button onclick="doEnqueue()">Enqueue</button>
+  <button onclick="doDequeue()">Dequeue</button>
+  <button onclick="doFront()">Front</button>
+  <button onclick="doIsEmpty()">isEmpty</button>
+</div>
+
+<!-- Status message -->
+<div class="msg" id="msg"></div>
+
+<!-- Queue display (horizontal) -->
+<div class="array-wrap" id="arrayContainer">
+  <div class="empty-msg"></div>
+</div>
+<div class="legend">
+    <span class="dot active"></span> Active
+    <span class="dot moving"></span> Moving
+    <span class="dot found"></span> Found
+  </div>
+
+</body>
+</html>

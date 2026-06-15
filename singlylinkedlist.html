@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Linked List Visualizer</title>
+  <link rel="stylesheet" href="singlylinkedlist.css">
+</head>
+<body>
+
+  <h2>Singly Linked List Visualizer</h2>
+
+  <div class="controls">
+    <input type="number" id="valInput" placeholder="Value" />
+    <input type="number" id="keyInput" placeholder="After key (for insertAfter)" />
+    <input type="number" id="posInput" placeholder="Position (1,2,3...)" />
+  </div>
+
+  <div class="controls">
+    <button onclick="insertFirst()">Insert First</button>
+    <button onclick="insertLast()">Insert Last</button>
+    <button onclick="insertAfter()">Insert After Key</button>
+  </div>
+
+  <div class="controls">
+    <button onclick="deleteFirst()">Delete First</button>
+    <button onclick="deleteLast()">Delete Last</button>
+    <button onclick="deleteAtPosition()">Delete At Position</button>
+    <button onclick="deleteByValue()">Delete By Value</button>
+  </div>
+
+  <div class="controls">
+    <button onclick="searchValue()">Search Value</button>
+  </div>
+
+  <div class="msg" id="msg">Add a node to begin.</div>
+
+  <div class="list-wrap" id="listContainer">
+    <div class="empty-msg">List is empty. Insert a node!</div>
+  </div>
+
+  <script src="singlylinkedlist.js"></script>
+</body>
+</html>

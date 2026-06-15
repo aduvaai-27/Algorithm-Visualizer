@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #daddd8;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+h2 {
+  text-align: center;
+  font-size: 40px;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 18px;
+  font-style: italic;
+}
+
+/* ── controls ── */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  align-items: center;
+  justify-content: center;
+}
+
+input {
+  padding: 6px 10px;
+  font-size: 14px;
+  border: 1px solid #000;
+  border-radius: 6px;
+  width: 300px;
+}
+
+button {
+  padding: 6px 14px;
+  font-size: 14px;
+  border: 1px solid #999;
+  border-radius: 6px;
+  background: #1C1C1C;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: white;
+  color: #1C1C1C;
+  border: 1px solid #000;
+}
+
+/* ── status message ── */
+.msg {
+  font-size: 18px;
+  height: 24px;
+  margin: 10px 0 4px;
+  color: #000000;
+  font-style: italic;
+  text-align: center;
+}
+
+.msg.ok  { color: green; }
+.msg.err { color: red;   }
+
+/* ── current symbol / phase ── */
+.phase {
+  font-size: 15px;
+  font-weight: bold;
+  min-height: 22px;
+  margin-bottom: 14px;
+  color: #1C1C1C;
+  text-align: center;
+}
+
+/* ── main two-panel area ── */
+.display-area {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 200px;
+}
+
+.panel-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #1C1C1C;
+}
+
+/* ── stack boxes (grow upward) ── */
+.stack {
+  display: flex;
+  flex-direction: column-reverse; /* top of stack at top visually */
+  align-items: center;
+  gap: 6px;
+  min-height: 80px;
+  padding: 10px;
+  width: 120px;
+}
+
+/* ── output boxes (left to right) ── */
+.output {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 80px;
+  padding: 10px;
+  width: 340px;
+  align-content: flex-start;
+}
+
+.empty-msg {
+  color: #000000;
+  font-size: 14px;
+  align-self: center;
+}
+
+/* ── a single token box ── */
+.token {
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  border: 2px solid #000000;
+  border-radius: 8px;
+  background: #FAFAFF;
+}
+
+/* top of stack = yellow */
+.token.top {
+  background: #ffb752;
+}
+
+/* output token = green */
+.token.out {
+  background: #28a745;
+  color: rgb(255, 255, 255);
+}
+
+/* currently scanning = blue */
+.token.active {
+  background: #197fd2;
+  border-color: #0e5fa0;
+  color: rgb(255, 255, 255);
+}
+
+/* being popped = red */
+.token.popping {
+  background: #dc3545;
+  border-color: #b02030;
+  color: white;
+}

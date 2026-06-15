@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset = "UTF-8">
+		<title> Heap Sort Visualizer </title>
+		<link rel = "stylesheet" href = "heapsort.css">
+		<script src = "heapsort.js"></script>
+	</head>
+
+	<body>
+		<h2> Heap Sort Visualizer </h2>
+		<!-- INPUT -->
+		<div class = "controls">
+			<input type = "text" id = "arrayInput" placeholder = "Enter numbers" />
+		</div>
+
+		<div class = "controls">
+			<button onclick = "loadArray()"> Load Array </button>
+			<button onclick = "runMaxHeap()"> Max Heap Sort </button>
+			<button onclick = "runMinHeap()"> Min Heap Sort </button>
+		</div>
+
+		<!-- STATUS MESSAGE -->
+		<div class = "msg" id = "msg"> Enter numbers and click Load Array. </div>
+
+		<!-- PHASE LABEL -->
+		<div class = "phase" id = "phase"></div>
+
+		<!-- ARRAY BARS (visual array) -->
+		<div class = "array-wrap" id = "arrayContainer"></div>
+
+		<!-- TREE CANVAS -->
+		<div class = "canvas-label" id = "canvasLabel"></div>
+		<canvas id = "heapCanvas"></canvas>
+
+		<!-- LEGEND -->
+		<div class = "legend">
+			<span class = "dot root"></span> Root / Extracting
+			<span class = "dot active"></span> Comparing
+			<span class = "dot moving"></span> Swapping
+			<span class = "dot sorted"></span> Sorted
+		</div>
+	</body>
+</html>

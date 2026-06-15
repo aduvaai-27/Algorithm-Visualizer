@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Topological Sort Visualizer</title>
+  <link rel="stylesheet" href="topo.css">
+</head>
+<body>
+
+  <h2>Topological Sort Visualizer</h2>
+
+  <div class="controls">
+    <input type="number" id="fromInput" placeholder="From node" />
+    <input type="number" id="toInput"   placeholder="To node" />
+    <button onclick="addEdge()">Add Edge</button>
+  </div>
+
+  <div class="controls">
+    <button onclick="startTopoSort()">Run Topological Sort</button>
+  </div>
+
+  <div class="msg" id="msg"></div>
+
+  <div class="stack-label" id="stackLabel"></div>
+  <div class="stack-wrap"  id="stackContainer"></div>
+
+  <div class="traversal" id="traversal"></div>
+
+  <canvas id="graphCanvas"></canvas>
+
+  <script src="topo.js"></script>
+</body>
+</html>

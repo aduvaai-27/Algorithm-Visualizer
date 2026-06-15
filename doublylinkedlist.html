@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang = "en">
+	<head>
+		<meta charset = "UTF-8">
+		<title> Doubly Linked List Visualizer </title>
+		<link rel = "stylesheet" href = "doublylinkedlist.css">
+		<script src = "doublylinkedlist.js"></script>
+	</head>
+
+	<body>
+		<h2> Doubly Linked List Visualizer </h2>
+
+		<!-- INPUT AREA -->
+		<div class = "controls">
+			<input type = "number" id = "valInput" placeholder = "Value" />
+			<input type = "number" id = "keyInput" placeholder = "Key (before/after)" />
+		</div>
+
+		<!-- BUTTONS -->
+		<div class = "controls">
+			<button onclick = "insertFirst()"> Insert First </button>
+			<button onclick = "insertLast()"> Insert Last </button>
+			<button onclick = "insertBeforeNode()"> Insert Before Key </button>
+			<button onclick = "insertAfter()"> Insert After Key </button>
+		</div>
+
+		<div class = "controls">
+			<button onclick = "deleteFirst()"> Delete First </button>
+			<button onclick = "deleteLast()"> Delete Last </button>
+			<button onclick = "deleteByValue()"> Delete Given </button>
+			<button onclick = "deleteBefore()"> Delete Before Key </button>
+			<button onclick = "deleteAfter()"> Delete After Key </button>
+		</div>
+
+		<!-- STATUS MESSAGE -->
+		<div class = "msg" id = "msg"> Add a node to begin. </div>
+
+		<!-- LINKED LIST DISPLAY -->
+		<div class = "list-wrap" id = "listContainer">
+			<div class = "empty-msg"> List is empty. Insert a node! </div>
+		</div>
+	</body>
+</html>

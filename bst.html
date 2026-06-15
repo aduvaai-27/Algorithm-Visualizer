@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BST Visualizer</title>
+  <link rel="stylesheet" href="bst.css">
+</head>
+<body>
+
+  <h2>Binary Search Tree Visualizer</h2>
+
+  <div class="controls">
+    <input type="number" id="valInput" placeholder="Value" />
+  </div>
+
+  <div class="controls">
+    <button onclick="insertNode()">Insert</button>
+    <button onclick="searchNode()">Search</button>
+    <button onclick="deleteNode()">Delete</button>
+  </div>
+
+  <div class="controls">
+    <button onclick="inorder()">Inorder</button>
+    <button onclick="preorder()">Preorder</button>
+    <button onclick="postorder()">Postorder</button>
+  </div>
+
+  <div class="msg" id="msg">Insert a value to begin.</div>
+
+  <div class="traversal" id="traversal"></div>
+
+  <canvas id="treeCanvas"></canvas>
+
+  <script src="bst.js"></script>
+</body>
+</html>

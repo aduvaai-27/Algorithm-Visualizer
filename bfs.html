@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang = "en">
+	<head>
+		<meta charset = "UTF-8">
+		<title> BFS Graph Visualizer </title>
+		<link rel = "stylesheet" href = "bfs.css">
+		<script src="bfs.js"> </script>
+	</head>
+
+	<body>
+		<h2> BFS Graph Visualizer </h2>
+		<p class = "subtitle"> Breadth First Search — Level by Level on an Undirected Graph </p>
+
+		<!-- ADD EDGE -->
+		<div class = "section-label"> Add Edge (undirected) </div>
+		<div class = "controls">
+			<input type = "text" id = "nodeA" placeholder = "Node A">
+			<span class = "sep"> ↔ </span>
+			<input type = "text" id = "nodeB" placeholder = "Node B">
+			<button onclick = "addEdge()"> Add Edge </button>
+		</div>
+
+		<!-- BFS START + ACTIONS -->
+		<div class = "section-label"> Run BFS </div>
+		<div class = "controls">
+			<input type = "text" id = "startNode" placeholder = "Start Node" >
+			<button onclick = "startBFS()"> Run BFS </button>
+		</div>
+
+		<!-- STATUS MESSAGE -->
+		<div class = "msg" id = "msg"></div>
+
+		<!-- QUEUE DISPLAY -->
+		<div class = "queue-label" id = "queueLabel"> </div>
+		<div class = "queue-wrap" id = "queueContainer"> </div>
+
+		<!-- BFS RESULT -->
+		<div class = "traversal" id = "traversal"> </div>
+
+		<!-- CANVAS -->
+		<canvas id = "graphCanvas"> </canvas>
+
+		<!-- LEGEND -->
+		<div class = "legend">
+			<div class = "legend-item"> 
+				<span class = "legend-dot dot-default"> </span> 
+				Not visited 
+			</div>
+
+			<div class = "legend-item"> 
+				<span class = "legend-dot dot-inqueue"> </span> 
+				In queue 
+			</div>
+
+			<div class = "legend-item"> 
+				<span class = "legend-dot dot-active"> </span> 
+				Dequeued (visiting) 
+			</div>
+
+			<div class = "legend-item"> 
+				<span class = "legend-dot dot-visited"> </span> 
+				Visited (done) 
+			</div>
+		</div>
+	</body>
+</html>

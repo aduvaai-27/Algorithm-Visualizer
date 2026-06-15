@@ -1,0 +1,195 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	background-color: #daddd8;
+	padding: 20px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+}
+
+h2 {
+	text-align: center;
+	font-size: 40px;
+	margin-bottom: 6px;
+}
+
+.subtitle {
+	text-align: center;
+	font-size: 16px;
+	color: #555;
+	margin-bottom: 18px;
+	font-style: italic;
+}
+
+/* ── section labels ── */
+.section-label {
+	font-size: 13px;
+	font-weight: bold;
+	color: #444;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	margin-bottom: 4px;
+	text-align: center;
+}
+
+/* ── control rows ── */
+.controls {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 10px;
+	align-items: center;
+	justify-content: center;
+}
+
+.sep {
+	font-size: 18px;
+	font-weight: bold;
+	color: #333;
+	line-height: 1;
+}
+
+input {
+	padding: 6px 10px;
+	font-size: 14px;
+	border: 1px solid #000;
+	border-radius: 6px;
+	width: 130px;
+}
+
+button {
+	padding: 6px 14px;
+	font-size: 14px;
+	border: 1px solid #999;
+	border-radius: 6px;
+	background: #1C1C1C;
+	color: white;
+	cursor: pointer;
+}
+
+button:hover {
+	background: white;
+	color: #1C1C1C;
+	border: 1px solid #000;
+}
+
+button.btn-clear {
+	background: #7a2020;
+	border-color: #7a2020;
+}
+
+button.btn-clear:hover {
+	background: white;
+	color: #7a2020;
+	border-color: #7a2020;
+}
+
+/* ── status message ── */
+.msg {
+	font-size: 18px;
+	min-height: 24px;
+	margin: 10px 0 6px;
+	color: #555;
+	font-style: italic;
+	text-align: center;
+}
+
+.msg.ok  { color: green; }
+.msg.err { color: red;   }
+
+/* ── QUEUE display ── */
+.queue-label {
+	font-size: 15px;
+	font-weight: bold;
+	color: #1C1C1C;
+	min-height: 20px;
+	margin-bottom: 6px;
+	text-align: center;
+}
+
+.queue-wrap {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 6px;
+	min-height: 50px;
+	margin-bottom: 8px;
+}
+
+/* one box in the queue */
+.q-item {
+	width: 46px;
+	height: 46px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 18px;
+	font-weight: bold;
+	border: 2px solid #aaa;
+	border-radius: 8px;
+	background: #FAFAFF;
+	color: #1C1C1C;
+}
+
+/* front of queue = highlighted blue */
+.q-item.front {
+	background: #197fd2;
+	border-color: #0e5fa0;
+	color: white;
+}
+
+/* ── BFS result ── */
+.traversal {
+	font-size: 16px;
+	font-weight: bold;
+	min-height: 22px;
+	margin-bottom: 10px;
+	color: #1C1C1C;
+	text-align: center;
+}
+
+/* ── canvas ── */
+#graphCanvas {
+	margin-top: 10px;
+	display: block;
+}
+
+/* ── LEGEND ── */
+.legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px;
+	justify-content: center;
+	margin-top: 16px;
+	padding: 10px 20px;
+	font-size: 14px;
+	color: #333;
+}
+
+.legend-item {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+}
+
+.legend-dot {
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	display: inline-block;
+	border: 2px solid #aaa;
+	flex-shrink: 0;
+}
+
+.dot-default  { background: #FAFAFF; border-color: #aaaaaa; }
+.dot-inqueue  { background: #197fd2; border-color: #0e5fa0; }
+.dot-active   { background: #f0ad4e; border-color: #c07a10; }
+.dot-visited  { background: #28a745; border-color: #1a7a30; }

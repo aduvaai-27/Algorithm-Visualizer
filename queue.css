@@ -1,0 +1,115 @@
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  background: #f9f9f9;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+h2 {
+  text-align: center;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+input {
+  padding: 6px 10px;
+  font-size: 14px;
+  border: 1px solid #000000;
+  border-radius: 6px;
+  width: 150px;
+}
+button {
+  padding: 6px 14px;
+  font-size: 14px;
+  border: 1px solid #999;
+  border-radius: 6px;
+  background: #1C1C1C;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: white;
+  color:#1C1C1C;
+   border: #000000 solid 1px;
+}
+.msg.ok  { color: green; }
+.msg.err { color: red; }
+
+/* Horizontal queue container with open left & right ends */
+.array-wrap {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 20px;
+  min-height: 80px;
+  min-width: 100px;
+
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.box {
+  width: 56px;
+  height: 50px;
+  border: 2px solid #aaa;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: bold;
+  background: white;
+}
+.box.active  { background: #fff3cd; border-color: #f0ad4e; }  /* yellow */
+.box.moving  { background: #cce5ff; border-color: #4dabf7; }  /* blue   */
+.box.found   { background: #d4edda; border-color: #28a745; }  /* green  */
+
+.idx {
+  font-size: 13px;
+  color: #000000;
+  white-space: nowrap;
+  font-weight: bold;
+}
+
+.empty-msg {
+  font-size: 14px;
+  color: #000000;
+  font-style: italic;
+  padding: 14px 0;
+}
+.legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+    font-size: 14px;
+    align-items: center;
+}
+
+.dot {
+    width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot.active { background: #f0ad4e; }
+.dot.moving { background: #4dabf7; }
+.dot.found { background: #28a745; }

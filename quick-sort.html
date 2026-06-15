@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset = "UTF-8">
+        <title> Quick Sort Visualizer </title>
+        <link rel = "stylesheet" href = "sort.css">
+        <script src = "quick-sort.js"></script>
+    </head>
+
+    <body>
+        <h2> Quick Sort Visualizer </h2>
+
+        <div class = "controls">
+            <input type = "text" id = "arrayInput" placeholder = "e.g. 5, 3, 8, 1" />
+            <button onclick = "loadArray()"> Set Array </button>
+            <button onclick = "startSort()"> Start Quick Sort </button>
+        </div>
+
+        <div class = "msg" id = "msg"> Set an array to begin. </div>
+        <div class = "array-wrap" id = "arrayContainer"></div>
+
+        <div class = "legend">
+            <span class = "dot pivot"></span> Pivot
+            <span class = "dot active"></span> Comparing
+            <span class = "dot moving"></span> Swapping
+            <span class = "dot sorted"></span> Sorted
+        </div>
+    </body>
+</html>
