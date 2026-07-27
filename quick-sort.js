@@ -52,22 +52,22 @@ function render() {
 // --------------------------------------
 function loadArray() {
     if (busy) return;
-    
+
     var input = document.getElementById('arrayInput').value;
 	var temp = new Int32Array(N);
     var tokens = input.split(/[\s,]+/); // Split by comma or whitespace
     var currentSize = 0;
 
-    for (var i = 0; i < tokens.length; i++) {        
+    for (var i = 0; i < tokens.length; i++) {
         if (tokens[i] === "") continue;
 
         var num = Number(tokens[i]);
         if (!Number.isInteger(num)) {
-            showMsg('Enter valid integers!', 'err'); 
+            showMsg('Enter valid integers!', 'err');
             return;
         }
 
-        if (currentSize >= N) { // Overflow 
+        if (currentSize >= N) { // Overflow
             showMsg('Array limit exceeded! Maximum ' + N + ' elements allowed.', 'err');
             return;
         }
@@ -76,9 +76,9 @@ function loadArray() {
         currentSize++;
     }
 
-    if (currentSize === 0) { 
-        showMsg('Please enter some numbers!', 'err'); 
-        return; 
+    if (currentSize === 0) {
+        showMsg('Please enter some numbers!', 'err');
+        return;
     }
 
     size = currentSize;
@@ -87,108 +87,168 @@ function loadArray() {
     showMsg('Array set with ' + size + ' elements!', 'ok');
 }
 
-async function partition(low, high) {
-    var pivot = arr[low];
-    var i = low + 1;
-    var j = high;
 
-    // Highlight pivot
-    colorStatus[low] = 'pivot';
+// --------------------------------------
+// ------- ALGORITHM (per images) -------
+// --------------------------------------
+
+// Image 1: Reduction Step - QUICK(A, N, BEG, END, LOC)
+async function quick(beg, end) {
+    var left = beg;
+    var right = end;
+    var loc = beg;
+
+    colorStatus[loc] = 'pivot';
     render();
-    showMsg('Selected pivot: ' + pivot);
+    showMsg('Step 1: Initialize LEFT=' + left + ', RIGHT=' + right + ', LOC=' + loc + ' (value ' + arr[loc] + ')');
     await sleep(delay);
 
-    while (i <= j) {
-        // Move i right while elements <= pivot
-        while (i <= high && arr[i] <= pivot) {
-            colorStatus[i] = 'active';
+    while (true) {
+        // Step 2: Scan from RIGHT to LEFT
+        while (loc !== right && arr[loc] <= arr[right]) {
+            colorStatus[right] = 'active';
             render();
-            showMsg('Scanning right: ' + arr[i] + ' <= pivot ' + pivot);
+            showMsg('Scanning from right: A[' + right + ']=' + arr[right] + ' >= A[LOC]=' + arr[loc]);
             await sleep(delay);
-            colorStatus[i] = '';
-            i++;
+            colorStatus[right] = '';
+            right--;
         }
 
-        // Move j left while elements > pivot
-        while (j >= low && arr[j] > pivot) {
-            colorStatus[j] = 'active';
+        if (loc === right) {
+            colorStatus[loc] = 'sorted';
             render();
-            showMsg('Scanning left: ' + arr[j] + ' > pivot ' + pivot);
+            showMsg('LOC = RIGHT (' + loc + '). Return.');
             await sleep(delay);
-            colorStatus[j] = '';
-            j--;
+            return loc;
         }
 
-        if (i < j) {
-            colorStatus[i] = 'moving';
-            colorStatus[j] = 'moving';
+        if (arr[loc] > arr[right]) {
+            colorStatus[loc] = 'moving';
+            colorStatus[right] = 'moving';
             render();
-            showMsg('Swapping ' + arr[i] + ' and ' + arr[j]);
+            showMsg('Swap A[LOC]=' + arr[loc] + ' and A[RIGHT]=' + arr[right]);
             await sleep(delay);
 
-            var temp = arr[i];
-            arr[i] = arr[j];
-            arr[j] = temp;
+            var t1 = arr[loc];
+            arr[loc] = arr[right];
+            arr[right] = t1;
 
-            colorStatus[i] = '';
-            colorStatus[j] = '';
+            colorStatus[loc] = '';
+            colorStatus[right] = '';
+            loc = right;
+            colorStatus[loc] = 'pivot';
+            render();
+            showMsg('Set LOC := RIGHT (' + loc + ')');
+            await sleep(delay);
+        }
+
+        // Step 3: Scan from LEFT to RIGHT
+        while (left !== loc && arr[left] <= arr[loc]) {
+            colorStatus[left] = 'active';
+            render();
+            showMsg('Scanning from left: A[' + left + ']=' + arr[left] + ' <= A[LOC]=' + arr[loc]);
+            await sleep(delay);
+            colorStatus[left] = '';
+            left++;
+        }
+
+        if (loc === left) {
+            colorStatus[loc] = 'sorted';
+            render();
+            showMsg('LOC = LEFT (' + loc + '). Return.');
+            await sleep(delay);
+            return loc;
+        }
+
+        if (arr[left] > arr[loc]) {
+            colorStatus[left] = 'moving';
+            colorStatus[loc] = 'moving';
+            render();
+            showMsg('Swap A[LEFT]=' + arr[left] + ' and A[LOC]=' + arr[loc]);
+            await sleep(delay);
+
+            var t2 = arr[left];
+            arr[left] = arr[loc];
+            arr[loc] = t2;
+
+            colorStatus[left] = '';
+            colorStatus[loc] = '';
+            loc = left;
+            colorStatus[loc] = 'pivot';
+            render();
+            showMsg('Set LOC := LEFT (' + loc + ')');
+            await sleep(delay);
+        }
+        // Step 3(c)(iii): Go to Step 2 (loop continues)
+    }
+}
+
+// Image 2: Algorithm 6.6 - QUICKSORT(A, N), stack-based
+async function quickSort(beg, end) {
+    var LOWER = [];
+    var UPPER = [];
+    var TOP = -1; // TOP := NULL  (represented as -1, empty stack)
+
+    // Step 2: If N > 1 (i.e. more than one element in this range)
+    if (end > beg) {
+        TOP++;
+        LOWER[TOP] = beg;
+        UPPER[TOP] = end;
+    } else if (beg === end) {
+        colorStatus[beg] = 'sorted';
+        render();
+        await sleep(delay);
+    }
+
+    // Step 3: Repeat Steps 4 to 7 while TOP != NULL
+    while (TOP !== -1) {
+        // Step 4: Pop sublist from stacks
+        var BEG = LOWER[TOP];
+        var END = UPPER[TOP];
+        TOP--;
+
+        // Step 5: Call QUICK(A, N, BEG, END, LOC)
+        var LOC = await quick(BEG, END);
+
+        // Step 6: Push LEFT sublist if it has >= 2 elements
+        if (BEG < LOC - 1) {
+            TOP++;
+            LOWER[TOP] = BEG;
+            UPPER[TOP] = LOC - 1;
+        } else if (BEG === LOC - 1) {
+            colorStatus[BEG] = 'sorted';
+            render();
+            await sleep(delay);
+        }
+
+        // Step 7: Push RIGHT sublist if it has >= 2 elements
+        if (LOC + 1 < END) {
+            TOP++;
+            LOWER[TOP] = LOC + 1;
+            UPPER[TOP] = END;
+        } else if (LOC + 1 === END) {
+            colorStatus[END] = 'sorted';
             render();
             await sleep(delay);
         }
     }
-
-    // Put pivot in correct position
-    colorStatus[low] = 'moving';
-    colorStatus[j] = 'moving';
-    render();
-    showMsg('Placing pivot at index ' + j);
-    await sleep(delay);
-
-    var temp = arr[low];
-    arr[low] = arr[j];
-    arr[j] = temp;
-
-    colorStatus[low] = '';
-    colorStatus[j] = '';
-    render();
-    await sleep(delay);
-
-    return j;
-}
-
-
-async function quickSort(low, high) {
-	if (low < high) {
-		var pivot = await partition(low, high);
-		colorStatus[pivot] = 'sorted';
-		render();
-		await sleep(delay);
-
-		await quickSort(low, pivot - 1);
-		await quickSort(pivot + 1, high);
-	} 
-	else if (low === high && low >= 0) {
-		colorStatus[low] = 'sorted';
-		render();
-		await sleep(delay);
-	}
 }
 
 async function startSort() {
 	if (busy) return;
-	if (size == 0) { 
-		showMsg('Set an array first!', 'err'); 
-		return; 
+	if (size == 0) {
+		showMsg('Set an array first!', 'err');
+		return;
 	}
 	busy = true;
 
 	colorStatus.fill('');
 	render();
-	showMsg('Starting Quick Sort - selecting pivots and partitioning!', 'ok');
+	showMsg('Starting Quick Sort — stack-based reduction (QUICK) partitioning!', 'ok');
 	await sleep(delay);
+
 	await quickSort(0, size - 1);
 
-	// for (var k = 0; k < size; k++) status[k] = 'sorted';
 	render();
 	showMsg('Done! Array is sorted.', 'ok');
 	busy = false;
